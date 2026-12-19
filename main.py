@@ -1,21 +1,17 @@
-"""Cat out-of-office entry: write the final line to entry.txt and print it."""
-
+# the cat has claimed the inbox as a cushion
+# Tuesday is optimistic; the nap schedule is not negotiable
 import os
 from pathlib import Path
 
-# Paperwork first; the cat will be sitting on it shortly.
-ENTRY_TEXT = (
-    "Out of office: Please submit your request in writing "
-    "so I can sit directly on it until Tuesday."
-)
+whisker_desk_note = "Out of office: Please submit your request in writing so I can sit directly on it until Tuesday."
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
-    print(ENTRY_TEXT)
+def purr_into_place():
+    cushion_folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    cushion_folder.mkdir(parents=True, exist_ok=True)
+    (cushion_folder / "entry.txt").write_text(whisker_desk_note, encoding="utf-8")
+    print(whisker_desk_note)
 
 
 if __name__ == "__main__":
-    main()
+    purr_into_place()
